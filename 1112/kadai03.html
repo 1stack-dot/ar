@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-master.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-gesture-hands@v0.9.2/aframe-gesture-hands.js"></script>
+
+    <style>
+        select {
+                font-size: 20px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                position: fixed;
+                z-index: 99999;
+            }
+    </style>
+</head>
+<body>
+    <select id="animationSelect">
+        <option value="CharacterArmature|CharacterArmature|CharacterArmature|Sword">攻撃</option>
+        <option value="CharacterArmature|CharacterArmature|CharacterArmature|Run">走る</option>
+        <option value="CharacterArmature|CharacterArmature|CharacterArmature|Jump">ジャンプ</option>
+    </select>
+
+    <a-scene hands>
+        <a-entity hand-anchor="index:9">
+            <a-gltf-model
+                id="circle"
+                src="c_cyan.glb"
+                animation-mixer="clip: MagicCircle_Loop"
+                position="0 1 0"
+                scale="2 2 2"
+            ></a-gltf-model>
+            <a-gltf-model
+                id="panda"
+                src="panda.glb"
+                position="0 1 0"
+                scale="0.3 0.3 0.3"
+            ></a-gltf-model>
+        </a-entity>
+    </a-scene>
+
+    <script>
+        const animationSelect = document.getElementById("animationSelect");
+        const panda = document.getElementById("panda");
+
+        function changeAnimation() {
+            panda.setAttribute("animation-mixer", "clip" , animationSelect.value);
+        }
+
+        animationSelect.addEventListener('change', changeAnimation);
+    </script>
+</body>
+</html>
