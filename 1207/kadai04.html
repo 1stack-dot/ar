@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.4.0/vr-kit.js"></script>
+    <style>
+        footer {
+            position: fixed;
+            bottom: 60px;
+            left: 10px;
+            z-index: 999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a-scene cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+        <a-sky color="lightblue"></a-sky>
+        <a-entity id="avatar" gltf-model="robot.glb" position="0 0 -3" scale="0.3 0.3 0.3" avatar="
+            view:third;
+            avatarDirection:180;
+            walk: Robot_Walking;
+            idle: Robot_Wave;
+            cameraFollow:false;
+            moveSpeed: 1;
+            ">
+        </a-entity>
+
+        <a-entity id="map" gltf-model="map.glb" position="0 0 0" scale="150 150 150" walkable>
+        </a-entity>
+        <a-entity id="yeti" gltf-model="yeti.glb" position="-1 0 -7" scale="0.5 0.5 0.5" solid avatar-motion="idle: Idle">
+        </a-entity>
+        <a-entity id="key" gltf-model="key.glb" position="-1 0 -6" scale="0.01 0.01 0.01">
+        </a-entity>
+        <a-entity id="chest" gltf-model="chest.glb" position="-4 0 -13" scale="0.7 0.7 0.7" solid class="clickable">
+        </a-entity>
+        <a-entity id="circle" gltf-model="circle.glb" position="-7 0.2 -4" scale="2 2 2" avatar-motion="idle: MagicCircle_Loop">
+        </a-entity>
+        <a-entity id="snowman" gltf-model="Snowman.glb" position="-6 0 -13" scale="0.5 0.5 0.5" solid>
+        </a-entity>
+        <a-entity id="present" gltf-model="present.glb" position="1 1 -12" scale="1.5 1.5 1.5" solid>
+        </a-entity>
+        <a-entity id="tree" gltf-model="tree.glb" position="6 1.5 -14" scale="3 3 3" solid>
+        </a-entity>
+
+    </a-scene>
+
+    <footer>
+        <a href="https://poly.pizza/m/a1HnTCHfE34">Desert</a>
+        by Poly by Google
+        [<a href="https://creativecommons.org/licenses/by/3.0/">CC-BY</a>]
+        via Poly Pizza
+    </footer>
+
+    <script>
+        const avatar = document.getElementById("avatar");
+        const yeti = document.getElementById("yeti");
+        const chest = document.getElementById("chest");
+        const key = document.getElementById("key");
+        let haveKey = false;
+        let opened = false;
+        const circle = document.getElementById("circle");
+
+        const warpSound = new Audio("warpSound.mp3");
+        const chestSound = new Audio("chestSound.mp3");
+
+        function checkYeti(){
+            if(isNear(avatar, yeti, 2.5)){
+                yeti.setAttribute("avatar-motion", "clip", "Attack");
+            }else{
+                yeti.setAttribute("avatar-motion", "clip", "");
+            }
+        }
+
+        setInterval(checkYeti, 100);
+
+        function checkKey(){
+            if(haveKey === false && isNear(avatar, key, 1.5)){
+                key.setAttribute("visible", false);
+                haveKey = true;
+            }
+        }
+
+        setInterval(checkKey, 100);
+
+        function openChest(){
+            if(opened === false && haveKey && isNear(avatar, chest, 2)){
+                opened = true;
+                chest.setAttribute("avatar-motion",{
+                    clip: "Chest_Open",
+                    loop: "once",
+                    clampWhenFinished: true,
+                });
+                chestSound.play();
+            }
+        }
+
+        chest.addEventListener("click", openChest);
+
+        function checkWarp(){
+            if(isNear(avatar, circle, 0.5)){
+                const player = avatar.components.avatar.controls.player;
+                player.setAttribute("position", "-100 0 -20");   
+                warpSound.play();
+            }
+        }
+        setInterval(checkWarp, 100);
+    </script>
+</body>
+
+</html>
