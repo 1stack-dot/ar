@@ -1,7 +1,6 @@
-Yeti by Quaternius
-Snowman by rexdev_333 [CC-BY] via Poly Pizza
-Christmas Tree by Alex Safayan [CC-BY] via Poly Pizza
-Key by Poly by Google [CC-BY] via Poly Pizza
-Christmas Presents by Alex Safayan [CC-BY] via Poly Pizza
-Christmas Scene Tutorial by Alex Safayan [CC-BY] via Poly Pizza
-Igloo by Poly by Google [CC-BY] via Poly Pizza
+Igloo by Poly by Google [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/4CNw6ZPb4x3)
+Snowman by rexdev_333 [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/KYnyMTUnYj)
+Christmas Presents by Alex Safayan [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/cpgfk22tPRp)
+Christmas Tree by Alex Safayan [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/fO1vTvI0QIc)
+Key by Poly by Google [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/0J_HflIStKl)
+Christmas Scene Tutorial by Alex Safayan [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/aEdOj4cwMvU)
